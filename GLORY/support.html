@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Support the ECWA GLORY CONCERT 2025 by volunteering. Join our Media, Ushering, or Praise teams to help make this gospel music event a success. Apply now!">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Support - ECWA GLORY CONCERT",
+      "description": "Volunteer opportunities for the ECWA GLORY CONCERT 2025. Join our teams to support this free gospel music event featuring renowned artists.",
+      "mainEntity": {
+        "@type": "Event",
+        "name": "ECWA GLORY CONCERT 2025",
+        "description": "A free all-night gospel music concert featuring celebrated psalmists from Nigeria and around the world.",
+        "startDate": "2025-11-21",
+        "endDate": "2025-11-23",
+        "location": {
+          "@type": "Place",
+          "name": "Ecwa Challenge Compound, Lagos"
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "ECWA Lagos West DCC"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ECWA Lagos West DCC",
+        "url": "https://ecwalagoswestdcc.com"
+      }
+    }
+    </script>
+    <title>Support - ECWA GLORY CONCERT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Righteous&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="images/ECWA LOGO-modified.png">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="images/ECWA LOGO-modified.png" alt="ECWA Logo"></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html#hero">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#convenor">Convenor</a></li>
+                <li><a href="index.html#ministers">Ministers</a></li>
+                <li><a href="index.html#gallery">Gallery</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+        </div>
+    </nav>
+
+
+
+    <section id="volunteer-form" class="section fade-in visible">
+        <div class="container">
+            <h2>Join Our Volunteer Team</h2>
+            <p>Help make the ECWA Glory Concert a success! Select your preferred team below and we'll get back to you with more details.</p>
+
+            <form id="volunteer-form" action="https://formspree.io/f/mykzreoa" method="POST">
+                <input type="hidden" name="form_type" value="volunteer">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full-name">Full Name *</label>
+                        <input type="text" id="full-name" name="full_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" min="18" max="100">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="team">Which Team Would You Like to Join? *</label>
+                    <select id="team" name="team" required>
+                        <option value="">Select a team...</option>
+                        <option value="media">Media Team</option>
+                        <option value="ushering">Ushering Team</option>
+                        <option value="praiseteam">Praise Team</option>
+                    </select>
+                </div>
+
+                <!-- Media Team Specific Fields -->
+                <div id="media-fields" class="team-specific-fields" style="display: none;">
+                    <h4>Media Team Roles</h4>
+                    <div class="form-group">
+                        <label>Which Media Role Interests You Most? *</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="media_roles" value="videographer">
+                                Videographer
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="media_roles" value="photographer">
+                                Photographer
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="media_roles" value="gimbal_assistant">
+                                Gimbal Assistant
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="media_roles" value="camera_operator">
+                                Camera Operator
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="media_roles" value="live_stream_technician">
+                                Live Stream Technician
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="media_roles" value="social_media_manager">
+                                Social Media Manager
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="media_roles" value="content_creator">
+                                Content Creator
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="media_roles" value="content_creator">
+                                Script Writer
+                            </label>
+                        </div>
+                    </div>
+                    </div>
+
+                    
+
+                    
+
+                <!-- Praise Team Specific Fields -->
+                <div id="praise-fields" class="team-specific-fields" style="display: none;">
+                    <h4>Praise Team Roles</h4>
+                    <div class="form-group">
+                        <label>Which Praise Role Interests You Most? *</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="praise_roles" value="singer">
+                                Singer
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="praise_roles" value="bassist">
+                                Bassist
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="praise_roles" value="guitarist">
+                                Guitarist
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="praise_roles" value="keyboard">
+                                Keyboard
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="praise_roles" value="drummer">
+                                Drummer
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        I agree to the volunteer terms and conditions *
+                    </label>
+                </div>
+
+                <button type="submit" class="cta-button">Submit Volunteer Application</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html#about">About the Concert</a></li>
+                    <li><a href="index.html#convenor">Convenor</a></li>
+                    <li><a href="index.html#ministers">Ministers</a></li>
+                    <li><a href="index.html#event-details">Event Details</a></li>
+                    <li><a href="index.html#gallery">Gallery</a></li>
+                    <li><a href="support.html">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>ECWA Lagos West DCC</p>
+                <p>Email: ecwalwdcc@gmail.com</p>
+                <p>Phone: +234 123 456 7890</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="footer-social">
+                    <a href="https://web.facebook.com/ecwalwdcc" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/ecwalagoswestdcc" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@gloryconcert" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/1234567890" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:info@ecwalagoswestdcc.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <button id="back-to-top" class="back-to-top-btn" aria-label="Back to Top"><i class="fas fa-arrow-up"></i></button>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ECWA Lagos West DCC. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
