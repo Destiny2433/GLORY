@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ECWA Glory Concert — One Voice. All Generations. One Glory. Convened by ECWA Lagos West DCC.">
+    <link rel="canonical" href="{{ request.base_url }}">
+    <meta property="og:url" content="{{ request.base_url }}">
+    <title>ECWA Glory Concert - One Voice. All Generations. One Glory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='polish.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='mature.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta name="google-site-verification" content="C2esHoiuHmAVjsrwET9NFiK_Pg2B_12W6nE_JLUyvOw" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="icon" href="{{ url_for('static', filename='images/ECWA LOGO-modified.png') }}">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EventSeries",
+      "name": "ECWA Glory Concert",
+      "description": "One Voice. All Generations. One Glory. ECWA's largest free all-night gospel music concert featuring celebrated psalmists.",
+      "organizer": {
+        "@type": "Organization",
+        "name": "ECWA Lagos West DCC",
+        "url": "https://ecwalagoswestdcc.org"
+      }
+    }
+    </script>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ECWA Glory Concert">
+    <meta property="og:title" content="ECWA Glory Concert | One Voice. All Generations. One Glory">
+    <meta property="og:description" content="ECWA Glory Concert is a worship and gospel music gathering convened by ECWA Lagos West DCC. Explore the programme, gallery and ways to participate.">
+    <meta property="og:url" content="{{ request.base_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="public-home">
+    <nav class="site-nav">
+        <div class="site-nav-inner">
+            <a class="site-brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/glory logo.jpg') }}" alt="ECWA logo"><span>GLORY<small>CONCERT</small></span></a>
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+            <ul class="site-menu">
+                <li><a class="active" href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('events') }}">Programme</a></li>
+                <li><a href="{{ url_for('about') }}">Our story</a></li>
+                <li><a href="{{ url_for('gallery_page') }}">Gallery</a></li>
+                <li><a href="{{ url_for('support') }}">Support</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="home-hero">
+        <div class="home-hero-media">
+            <video autoplay muted loop playsinline poster="{{ url_for('static', filename='images/gloryt.jpg') }}">
+                <source src="{{ url_for('static', filename='images/VID.mp4') }}" type="video/mp4">
+            </video>
+        </div>
+        <div class="home-hero-content">
+            <div class="hero-slogan-pill">
+                <i class="fas fa-sun"></i>
+                <span>Convened by ECWA Lagos West DCC</span>
+            </div>
+            <h1>{{ hero.main_title if hero else 'ECWA GLORY' }}<span>Concert</span></h1>
+            <p class="hero-main-slogan">ONE VOICE. ALL GENERATIONS. ONE GLORY</p>
+            <p class="home-hero-copy">{{ hero.subtitle if hero else 'More than a concert. More than a convention. A free all-night gathering of worship, prayer, and praise.' }}</p>
+            <div class="home-hero-actions">
+                <a class="button button-gold" href="#programme">View the programme</a>
+                {% if hero and hero.livestream_url %}
+                <a class="button button-ghost" href="{{ hero.livestream_url }}" target="_blank" rel="noreferrer">Watch Live</a>
+                {% else %}
+                <a class="button button-ghost" href="{{ url_for('notifications') }}">Stay updated</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="hero-scroll">Scroll to discover <span>&darr;</span></div>
+    </header>
+
+    <section class="countdown-band" aria-label="Countdown to next Glory Concert">
+        <div class="countdown-inner" data-countdown-target="{{ upcoming_event.event_date if upcoming_event and upcoming_event.event_date else '' }}">
+            <div class="countdown-meta">
+                <p class="eyebrow light">The next gathering</p>
+                <h2>{{ upcoming_event.title if upcoming_event else 'Date to be announced' }}</h2>
+            </div>
+            <div class="countdown-grid">
+                <div class="countdown-cell"><span data-cd="days">00</span><small>Days</small></div>
+                <div class="countdown-cell"><span data-cd="hours">00</span><small>Hours</small></div>
+                <div class="countdown-cell"><span data-cd="mins">00</span><small>Mins</small></div>
+                <div class="countdown-cell"><span data-cd="secs">00</span><small>Secs</small></div>
+            </div>
+            <a class="button button-gold" href="{{ url_for('events') }}">See schedule</a>
+        </div>
+    </section>
+
+    <main>
+        <section class="slogan-manifesto-band" aria-label="Our Vision and Slogans">
+            <div class="slogan-manifesto-inner">
+                <div class="slogan-headline-wrap">
+                    <p class="eyebrow light">One Voice. All Generations. One Glory</p>
+                    <h2>MORE THAN A CONCERT.<br><em>MORE THAN A CONVENTION.</em></h2>
+                    <p class="slogan-sub">Every gathering is a sacred call to lift Christ higher across Lagos and beyond — uniting elders, youths, and families in one sound of worship.</p>
+                </div>
+                <div class="slogan-pillars-grid">
+                    <article class="slogan-pillar-card">
+                        <div>
+                            <p class="slogan-pillar-tag">Pillar 01 · Worship</p>
+                            <h3>WE BELIEVE WORSHIP BELONGS TO EVERY GENERATION</h3>
+                            <p>From timeless hymns to contemporary sounds of praise, every age and background gathers as one family before the throne of grace.</p>
+                        </div>
+                    </article>
+                    <article class="slogan-pillar-card">
+                        <div>
+                            <p class="slogan-pillar-tag">Pillar 02 · Outreach</p>
+                            <h3>COMMUNITIES SERVED. FAITH IN ACTION.</h3>
+                            <p>Glory Concert extends beyond the stage through hospitality, welfare, medical care, and compassionate outreach across our communities.</p>
+                        </div>
+                    </article>
+                    <article class="slogan-pillar-card">
+                        <div>
+                            <p class="slogan-pillar-tag">Pillar 03 · Purpose</p>
+                            <h3>GIFTS DISCOVERED. LEGACY BUILT.</h3>
+                            <p>Hundreds of volunteers, creatives, and psalmists step into their calling each year — serving together to build a lasting spiritual legacy.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="programme" class="programme-band">
+            <div class="section-head programme-head">
+                <p class="eyebrow">The Glory programme</p>
+                <h2>One year.<br><em>Three expressions</em> of praise.</h2>
+                <p>A growing rhythm of worship, fellowship and thanksgiving, gathering the church in anticipation of the November celebration.</p>
+            </div>
+            <div class="programme-grid">
+                <article class="programme-card"><span class="programme-index">01</span><p class="programme-date">June</p><h3>Mid-Year Praise</h3><p>A mid-year gathering to pause, give thanks and lift our voices together.</p><a href="{{ url_for('events') }}">Explore <span>&rarr;</span></a></article>
+                <article class="programme-card"><span class="programme-index">02</span><p class="programme-date">September</p><h3>Pre-Glory Concert</h3><p>The first call toward the main celebration, with music, prayer and expectation.</p><a href="{{ url_for('events') }}">Explore <span>&rarr;</span></a></article>
+                <article class="programme-card programme-card-dark"><span class="programme-index">03</span><p class="programme-date">November · Friday</p><h3>The Vigil</h3><p>Every Friday gathering in the November programme is a dedicated night of worship and prayer.</p><a href="{{ url_for('events') }}">Explore <span>&rarr;</span></a></article>
+                <article class="programme-card programme-card-dark"><span class="programme-index">04</span><p class="programme-date">November · Sunday</p><h3>Main Celebration</h3><p>The central concert service, bringing the full Glory family together in one voice.</p><a href="{{ url_for('events') }}">Explore <span>&rarr;</span></a></article>
+            </div>
+        </section>
+
+        <section class="story-band">
+            <div class="story-image"><img src="{{ url_for('static', filename='images/worshippers-at-glory.jpg') }}" alt="Worshippers at ECWA Glory Concert"></div>
+            <div class="story-copy">
+                <p class="eyebrow">About Glory</p>
+                <h2>A gathering shaped by worship.</h2>
+                <p>ECWA Glory Concert is a free, all-night Gospel music concert featuring exceptional psalmists from Nigeria and around the world. Convened annually by ECWA Lagos West DCC, it creates a place where people can raise their hearts, hands and voices together in praise.</p>
+                <a class="button button-gold" href="{{ url_for('about') }}">Read our story</a>
+            </div>
+        </section>
+
+        <section id="convenor" class="convenor-band">
+            <div class="convenor-grid">
+                <div class="convenor-photo">
+                    <img src="{{ url_for('static', filename='images/glory chairman.jpeg') }}" alt="Eld. Davids Malachi">
+                </div>
+                <div class="convenor-copy">
+                    <p class="eyebrow">Leadership &amp; Stewardship</p>
+                    <h2>Eld. Davids Malachi</h2>
+                    <span class="convenor-role-badge">Glory Committee Chairman</span>
+                    <p>Eld. Davids Malachi is the esteemed Chairman of the Glory Committee, leading with vision and dedication to the ECWA Glory Concert.</p>
+                    <p>With years of committed service, he oversees the organization and execution of this inspiring gathering — fostering unity, excellence, and multigenerational worship across ECWA Lagos West DCC.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="leaders-band">
+            <div class="section-head"><p class="eyebrow">Voices of Glory</p><h2>Worship leaders</h2><a class="text-link" href="{{ url_for('events') }}">See the programme <span>&rarr;</span></a></div>
+            <div class="leaders-grid">
+                {% for minister in ministers %}
+                <article class="leader-card">
+                    {% set min_url = minister.image if minister.image.startswith('http') else url_for('static', filename='images/' ~ minister.image) %}
+                    <img src="{{ min_url }}" alt="{{ minister.name }}" loading="lazy">
+                    <div>
+                        <p>{{ minister.role }}</p>
+                        <h3>{{ minister.name }}</h3>
+                        <a href="{{ url_for('minister_profile', minister_id=minister.id) }}">Learn more <span>&rarr;</span></a>
+                    </div>
+                </article>
+                {% else %}
+                <p class="empty-copy">Worship leaders will be announced soon.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="next-event-band">
+            <div>
+                <p class="eyebrow light">The next gathering</p>
+                <h2>{{ upcoming_event.title if upcoming_event else 'Glory Concert 2026' }}</h2>
+                <p>{{ upcoming_event.event_date if upcoming_event else 'November 2026 · Dates will be announced soon.' }}</p>
+                <p><strong>Slogan:</strong> One Voice. All Generations. One Glory</p>
+                <p class="home-hero-copy">{{ hero.subtitle if hero else 'One people. One voice. One glorious praise.' }}</p>
+            </div>
+            {% if upcoming_event and upcoming_event.flyer_image %}
+                {% set flyer_url = upcoming_event.flyer_image if upcoming_event.flyer_image.startswith('http') else url_for('static', filename='images/' ~ upcoming_event.flyer_image) %}
+                <img src="{{ flyer_url }}" alt="{{ upcoming_event.title }} flyer" loading="lazy">
+            {% endif %}
+            <a class="button button-gold" href="{{ url_for('events') }}">View all events</a>
+        </section>
+
+        <section id="useful-info" class="visit-info-band" aria-label="Useful Information and Prayer Guide">
+            <div class="visit-info-inner">
+                <div class="section-head">
+                    <p class="eyebrow">Prepare for the Glory</p>
+                    <h2>Useful Info &amp; Prayer Guide</h2>
+                </div>
+                <div class="visit-tabs" role="tablist">
+                    <button type="button" class="visit-tab-btn active" data-tab="visit">Plan Your Visit</button>
+                    <button type="button" class="visit-tab-btn" data-tab="prayer">Prayer Guide</button>
+                    <button type="button" class="visit-tab-btn" data-tab="support">Support the Concert</button>
+                </div>
+
+                <div class="visit-panel active" data-panel="visit">
+                    <article class="visit-card">
+                        <div class="visit-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h3>Venue &amp; Entry</h3>
+                        <p>Hosted at ECWA Challenge Compound, Lagos. Entry is completely free for all attendees — bring family, friends, and neighbours.</p>
+                    </article>
+                    <article class="visit-card">
+                        <div class="visit-card-icon"><i class="fas fa-car"></i></div>
+                        <h3>Parking &amp; Access</h3>
+                        <p>Dedicated parking zones and traffic marshals are stationed around the compound to ensure smooth arrival and departure all night.</p>
+                    </article>
+                    <article class="visit-card">
+                        <div class="visit-card-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Safety, Medical &amp; Care</h3>
+                        <p>Trained security personnel, first-aid medical stations, and hospitality ushers are on ground throughout the vigil and celebration.</p>
+                    </article>
+                </div>
+
+                <div class="visit-panel" data-panel="prayer">
+                    <article class="visit-card">
+                        <div class="visit-card-icon"><i class="fas fa-praying-hands"></i></div>
+                        <h3>Unified Worship</h3>
+                        <p>Pray that every barrier falls and that believers across all generations lift up one sound of pure, Spirit-led worship to the Lord.</p>
+                    </article>
+                    <article class="visit-card">
+                        <div class="visit-card-icon"><i class="fas fa-dove"></i></div>
+                        <h3>Harvest &amp; Revival</h3>
+                        <p>Intercede for salvation, healing, and spiritual renewal in Lagos and Nigeria as the Gospel goes forth in song and prayer.</p>
+                    </article>
+                    <article class="visit-card">
+                        <div class="visit-card-icon"><i class="fas fa-hands-helping"></i></div>
+                        <h3>Ministers &amp; Production Team</h3>
+                        <p>Pray for strength, grace, and divine protection over all psalmists, pastors, technical and production teams.</p>
+                    </article>
+                </div>
+
+                <div class="visit-panel" data-panel="support">
+                    <article class="visit-card">
+                        <div class="visit-card-icon"><i class="fas fa-heart"></i></div>
+                        <h3>Voluntary Support</h3>
+                        <p>Those who wish to support the concert can find the official contribution information on our support page.</p>
+                        <a class="text-link" href="{{ url_for('support') }}">Support GLORY <span>&rarr;</span></a>
+                    </article>
+                    <article class="visit-card">
+                        <div class="visit-card-icon"><i class="fas fa-bell"></i></div>
+                        <h3>Stay Informed</h3>
+                        <p>Enable browser notifications for concert announcements, programme changes and important event updates.</p>
+                        <a class="text-link" href="{{ url_for('notifications') }}">Get concert updates <span>&rarr;</span></a>
+                    </article>
+                    <article class="visit-card">
+                        <div class="visit-card-icon"><i class="fas fa-bell"></i></div>
+                        <h3>Stay in Step</h3>
+                        <p>Enable browser notifications to get instant alerts when new schedules, lineups, and prayer guides are published.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-band">
+            <div class="section-head"><p class="eyebrow">Moments of Glory</p><h2>Gathered in praise.</h2><a class="text-link" href="{{ url_for('gallery_page') }}">Visit the gallery <span>&rarr;</span></a></div>
+            <div class="home-gallery">{% for image in ['pr.jpg', 'logo.jpg', 'gloryt.jpg', 'gtr.jpg'] %}<img src="{{ url_for('static', filename='images/' ~ image) }}" alt="ECWA Glory Concert moment" loading="lazy">{% endfor %}</div>
+            <a class="button button-gold" href="{{ url_for('gallery')}}">View Full Gallery</a>
+        </section>
+
+        <section class="qr-connect-band" aria-label="Share the Experience and QR Code">
+            <div class="qr-connect-grid">
+                <div class="qr-connect-copy">
+                    <p class="eyebrow light">Share The Glory</p>
+                    <h2>Scan To Follow Us On Social Media</h2>
+                    <p>Invite friends, family, and your local church to be part of ECWA Glory Concert 2026. Scan the official QR code or share our invite link across your networks.</p>
+                    <div class="share-actions">
+                        <button type="button" class="share-btn" data-copy-text="__URL__"><i class="fas fa-link"></i> Copy Invite Link</button>
+                        <a class="share-btn" href="https://wa.me/?text=Join%20us%20at%20ECWA%20Glory%20Concert%20-%20One%20Voice.%20All%20Generations.%20One%20Glory!" target="_blank" rel="noreferrer"><i class="fab fa-whatsapp"></i> Share on WhatsApp</a>
+                        <a class="share-btn" href="https://web.facebook.com/ecwalwdcc" target="_blank" rel="noreferrer"><i class="fab fa-facebook"></i> Facebook</a>
+                        <a class="share-btn" href="https://www.instagram.com/ecwalagoswestdcc" target="_blank" rel="noreferrer"><i class="fab fa-instagram"></i> Instagram</a>
+                        <a class="share-btn" href="https://www.youtube.com/@gloryconcert" target="_blank" rel="noreferrer"><i class="fab fa-youtube"></i> YouTube</a>
+                    </div>
+                </div>
+                <div class="qr-card">
+                    <img src="{{ url_for('static', filename='images/Glory qrcode.jpg') }}" alt="Scan To Follow Us On Social Media - Glory Convention QR Code" loading="lazy">
+                    <p class="qr-card-label">Scan To Follow Us On Social Media</p>
+                    <p class="qr-card-sub">GLORY CONVENTION · Convened by ECWA</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="updates-band">
+            <div><p class="eyebrow light">Keep in step</p><h2>Be the first to know.</h2><p>Receive updates when new events and announcements are published.</p></div>
+            <div class="updates-actions"><a class="button button-gold" href="{{ url_for('notifications') }}">Enable notifications</a></div>
+        </section>
+
+        <section class="live-service-section">
+            <div class="container">
+                <div class="live-indicator">
+                    <span class="live-dot"></span> WATCH GLORY STREAM
+                </div>
+                <div class="service-player">
+                    <iframe src="{{ livestream_embed_url if livestream_embed_url else 'https://www.youtube.com/embed/sWLKtaAyI10' }}" allowfullscreen title="ECWA Glory Concert Livestream"></iframe>
+                </div>
+                <a href="{{ livestream_link_url if livestream_link_url else 'https://www.youtube.com/@gloryconcert' }}" target="_blank" rel="noreferrer" class="button button-gold">Watch Full Service</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+    <div class="footer-brand">
+        <a class="site-brand" href="{{ url_for('index') }}" aria-label="ECWA Glory Concert home">
+            <img src="{{ url_for('static', filename='images/ECWA LOGO-modified.png') }}" alt="ECWA logo">
+            <span>GLORY<small>CONCERT</small></span>
+        </a>
+        <p>One Voice. All Generations. One Glory — a shared table of worship, praise and thanksgiving.</p>
+    </div>
+    <div>
+        <p class="footer-label">Explore</p>
+        <a href="{{ url_for('events') }}">Programme</a>
+        <a href="{{ url_for('about') }}">Our story</a>
+        <a href="{{ url_for('gallery_page') }}">Gallery</a>
+    </div>
+    <div>
+        <p class="footer-label">Take part</p>
+        <a href="{{ url_for('support') }}">Support GLORY</a>
+        <a href="{{ url_for('notifications') }}">Get updates</a>
+        <a href="{{ url_for('contact') }}">Contact the team</a>
+    </div>
+    <div>
+        <p class="footer-label">Connect</p>
+        <a href="mailto:info@ecwalagoswestdcc.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@ecwalagoswestdcc.com</a>
+        <div class="footer-social" aria-label="Social media">
+            <a href="https://web.facebook.com/ecwalwdcc" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/thegloryconvention" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.youtube.com/@gloryconcert" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; {{ now_year if now_year is defined else '2026' }} ECWA Lagos West DCC. All rights reserved.</span>
+        <span>Created for God's glory. <span aria-hidden="true">|</span> Website by <a href="https://bit.ly/HiveryTech" target="_blank" rel="noopener noreferrer">HiveryTech</a></span>
+    </div>
+</footer>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

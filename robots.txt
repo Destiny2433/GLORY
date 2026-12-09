@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /logout
+Disallow: /api/
+
+Sitemap: https://glory1-1.onrender.com/sitemap.xml

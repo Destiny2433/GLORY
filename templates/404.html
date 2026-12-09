@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found | ECWA Glory Concert</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='polish.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='mature.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="clean-page">
+    <main class="error-page">
+        <p class="section-kicker">ECWA Glory Concert</p>
+        <p class="error-code">404</p>
+        <h1>We could not find that page.</h1>
+        <p>The page may have moved, or the address may be incorrect. You can return to the concert programme from here.</p>
+        <a class="cta-button" href="{{ url_for('index') }}">Return home</a>
+    </main>
+<footer class="site-footer">
+    <div class="footer-brand">
+        <a class="site-brand" href="{{ url_for('index') }}" aria-label="ECWA Glory Concert home">
+            <img src="{{ url_for('static', filename='images/ECWA LOGO-modified.png') }}" alt="ECWA logo">
+            <span>GLORY<small>CONCERT</small></span>
+        </a>
+        <p>One Voice. All Generations. One Glory — a shared table of worship, praise and thanksgiving.</p>
+    </div>
+    <div>
+        <p class="footer-label">Explore</p>
+        <a href="{{ url_for('events') }}">Programme</a>
+        <a href="{{ url_for('about') }}">Our story</a>
+        <a href="{{ url_for('gallery_page') }}">Gallery</a>
+    </div>
+    <div>
+        <p class="footer-label">Take part</p>
+        <a href="{{ url_for('support') }}">Support GLORY</a>
+        <a href="{{ url_for('notifications') }}">Get updates</a>
+        <a href="{{ url_for('contact') }}">Contact the team</a>
+    </div>
+    <div>
+        <p class="footer-label">Connect</p>
+        <a href="mailto:info@ecwalagoswestdcc.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@ecwalagoswestdcc.com</a>
+        <div class="footer-social" aria-label="Social media">
+            <a href="https://web.facebook.com/ecwalwdcc" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/thegloryconvention" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.youtube.com/@gloryconcert" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; {{ now_year if now_year is defined else '2026' }} ECWA Lagos West DCC. All rights reserved.</span>
+        <span>Created for God's glory. <span aria-hidden="true">|</span> Website by <a href="https://bit.ly/HiveryTech" target="_blank" rel="noopener noreferrer">HiveryTech</a></span>
+    </div>
+</footer>
+</body>
+</html>

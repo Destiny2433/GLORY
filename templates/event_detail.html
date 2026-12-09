@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ event.title }} | ECWA Glory Concert</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='polish.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='mature.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": "{{ event.title | e }}",
+      "description": "{{ (event.description or 'ECWA Glory Concert Gathering') | e }}",
+      {% if event.event_date %}
+      "startDate": "{{ event.event_date }}",
+      {% endif %}
+      "location": {
+        "@type": "Place",
+        "name": "{{ (event.venue or 'ECWA Glory Venue') | e }}"
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "ECWA Glory",
+        "url": "https://ecwaglory.org"
+      }
+    }
+    </script>
+</head>
+<body class="clean-page">
+    <nav class="site-nav">
+        <div class="site-nav-inner">
+            <a class="site-brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/ECWA LOGO-modified.png') }}" alt="ECWA logo"><span>GLORY<small>CONCERT</small></span></a>
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+            <ul class="site-menu">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a class="active" href="{{ url_for('events') }}">Programme</a></li>
+                <li><a href="{{ url_for('about') }}">Our story</a></li>
+                <li><a href="{{ url_for('gallery_page') }}">Gallery</a></li>
+                <li><a href="{{ url_for('support') }}">Support</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="event-detail-page" data-aos="fade-up">
+        <div class="container event-detail-shell">
+            <div class="event-detail-copy">
+                <p class="eyebrow">Event spotlight</p>
+                
+                {% if event.flyer_image %}
+                    {% set img_url = event.flyer_image if event.flyer_image.startswith('http') else url_for('static', filename='images/' ~ event.flyer_image) %}
+                    <img src="{{ img_url }}" alt="{{ event.title }} Flyer" style="max-width: 100%; border-radius: 12px; margin-bottom: 24px;" loading="lazy">
+                {% endif %}
+
+                <h1>{{ event.title }}</h1>
+                <p class="event-detail-type">{{ event.event_type|title }}{% if event.day_label %} · {{ event.day_label }}{% endif %}</p>
+                <div class="event-meta-list">
+                    <p><strong>Date:</strong> {{ event.event_date }}</p>
+                    {% if event.start_time %}<p><strong>Time:</strong> {{ event.start_time }}{% if event.end_time %} - {{ event.end_time }}{% endif %}</p>{% endif %}
+                    {% if event.venue %}<p><strong>Venue:</strong> {{ event.venue }}</p>{% endif %}
+                </div>
+                {% if event.description %}<p class="event-description">{{ event.description }}</p>{% endif %}
+                <a class="text-link" href="{{ url_for('events') }}">Back to all events <span>&rarr;</span></a>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ duration: 700, once: true, easing: 'ease-out-cubic' });</script>
+<footer class="site-footer">
+    <div class="footer-brand">
+        <a class="site-brand" href="{{ url_for('index') }}" aria-label="ECWA Glory Concert home">
+            <img src="{{ url_for('static', filename='images/ECWA LOGO-modified.png') }}" alt="ECWA logo">
+            <span>GLORY<small>CONCERT</small></span>
+        </a>
+        <p>One Voice. All Generations. One Glory — a shared table of worship, praise and thanksgiving.</p>
+    </div>
+    <div>
+        <p class="footer-label">Explore</p>
+        <a href="{{ url_for('events') }}">Programme</a>
+        <a href="{{ url_for('about') }}">Our story</a>
+        <a href="{{ url_for('gallery_page') }}">Gallery</a>
+    </div>
+    <div>
+        <p class="footer-label">Take part</p>
+        <a href="{{ url_for('support') }}">Support GLORY</a>
+        <a href="{{ url_for('notifications') }}">Get updates</a>
+        <a href="{{ url_for('contact') }}">Contact the team</a>
+    </div>
+    <div>
+        <p class="footer-label">Connect</p>
+        <a href="mailto:info@ecwalagoswestdcc.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@ecwalagoswestdcc.com</a>
+        <div class="footer-social" aria-label="Social media">
+            <a href="https://web.facebook.com/ecwalwdcc" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/thegloryconvention" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.youtube.com/@gloryconcert" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; {{ now_year if now_year is defined else '2026' }} ECWA Lagos West DCC. All rights reserved.</span>
+        <span>Created for God's glory. <span aria-hidden="true">|</span> Website by <a href="https://bit.ly/HiveryTech" target="_blank" rel="noopener noreferrer">HiveryTech</a></span>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stay Updated | ECWA Glory Concert</title>
+    <meta name="description" content="Enable push notifications to receive instant updates from ECWA Glory Concert. Be first to know about new events and announcements.">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='polish.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='mature.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="{{ url_for('static', filename='images/ECWA LOGO-modified.png') }}">
+    <style>
+        .notification-page {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f0e8;
+        }
+        .notification-card {
+            background: #142f45;
+            border-radius: 16px;
+            padding: clamp(36px, 6vw, 64px);
+            max-width: 520px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 24px 56px rgba(8, 24, 39, 0.22);
+        }
+        .notification-card .eyebrow { color: #e7b84b; }
+        .notification-card h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.8rem, 7vw, 4.5rem);
+            color: #f7f3ea;
+            line-height: 0.9;
+            margin: 14px 0 20px;
+            font-weight: 400;
+        }
+        .notification-card > p {
+            color: #c8d5dc;
+            font-family: Georgia, serif;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+        #notification-status {
+            min-height: 28px;
+            font-size: 0.88rem;
+            margin-top: 18px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            display: none;
+        }
+        #notification-status.success {
+            display: block;
+            background: rgba(74, 222, 128, 0.12);
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.25);
+        }
+        #notification-status.error {
+            display: block;
+            background: rgba(248, 113, 113, 0.12);
+            color: #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.25);
+        }
+        #notification-status.info {
+            display: block;
+            background: rgba(231, 184, 75, 0.12);
+            color: #e7b84b;
+            border: 1px solid rgba(231, 184, 75, 0.25);
+        }
+        .notif-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body class="clean-page" data-vapid-public-key="{{ vapid_public_key }}">
+    <nav class="site-nav">
+        <div class="site-nav-inner">
+            <a class="site-brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/ECWA LOGO-modified.png') }}" alt="ECWA logo"><span>GLORY<small>CONCERT</small></span></a>
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+            <ul class="site-menu">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('events') }}">Programme</a></li>
+                <li><a href="{{ url_for('about') }}">Our story</a></li>
+                <li><a href="{{ url_for('gallery_page') }}">Gallery</a></li>
+                <li><a href="{{ url_for('support') }}">Support</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="notification-page">
+        <div class="notification-card">
+            <div class="notif-icon">🔔</div>
+            <p class="eyebrow">Stay connected</p>
+            <h1>Receive fresh updates</h1>
+            <p>Get notified when a new Glory event is published, when a service is updated, or when a major announcement is shared. Subscription is optional and can be switched off anytime in your browser settings.</p>
+            <button id="enable-notifications" class="button button-gold" type="button" style="width:100%;justify-content:center;">Enable notifications</button>
+            <p id="notification-status" role="status" aria-live="polite"></p>
+        </div>
+    </main>
+
+<footer class="site-footer">
+    <div class="footer-brand">
+        <a class="site-brand" href="{{ url_for('index') }}" aria-label="ECWA Glory Concert home">
+            <img src="{{ url_for('static', filename='images/ECWA LOGO-modified.png') }}" alt="ECWA logo">
+            <span>GLORY<small>CONCERT</small></span>
+        </a>
+        <p>One Voice. All Generations. One Glory — a shared table of worship, praise and thanksgiving.</p>
+    </div>
+    <div>
+        <p class="footer-label">Explore</p>
+        <a href="{{ url_for('events') }}">Programme</a>
+        <a href="{{ url_for('about') }}">Our story</a>
+        <a href="{{ url_for('gallery_page') }}">Gallery</a>
+    </div>
+    <div>
+        <p class="footer-label">Take part</p>
+        <a href="{{ url_for('support') }}">Support GLORY</a>
+        <a href="{{ url_for('notifications') }}">Get updates</a>
+        <a href="{{ url_for('contact') }}">Contact the team</a>
+    </div>
+    <div>
+        <p class="footer-label">Connect</p>
+        <a href="mailto:info@ecwalagoswestdcc.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@ecwalagoswestdcc.com</a>
+        <div class="footer-social" aria-label="Social media">
+            <a href="https://web.facebook.com/ecwalwdcc" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/thegloryconvention" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.youtube.com/@gloryconcert" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; {{ now_year if now_year is defined else '2026' }} ECWA Lagos West DCC. All rights reserved.</span>
+        <span>Created for God's glory. <span aria-hidden="true">|</span> Website by <a href="https://bit.ly/HiveryTech" target="_blank" rel="noopener noreferrer">HiveryTech</a></span>
+    </div>
+</footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        const button = document.getElementById('enable-notifications');
+        const status = document.getElementById('notification-status');
+
+        function setStatus(message, type) {
+            status.textContent = message;
+            status.className = type;
+        }
+
+        function urlBase64ToUint8Array(value) {
+            const padding = '='.repeat((4 - value.length % 4) % 4);
+            const base64 = (value + padding).replace(/-/g, '+').replace(/_/g, '/');
+            return Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+        }
+
+        async function updateNotificationState() {
+            if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+                button.disabled = true;
+                button.textContent = 'Not supported by this browser';
+                setStatus('This browser does not support web push notifications.', 'error');
+                return;
+            }
+            if (Notification.permission === 'denied') {
+                button.disabled = true;
+                button.textContent = 'Notifications blocked';
+                setStatus('Notifications are blocked. Enable them in your browser settings to subscribe.', 'error');
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                try {
+                    const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+                    const existing = await registration.pushManager.getSubscription();
+                    if (existing) {
+                        button.textContent = '✓ Notifications enabled';
+                        button.disabled = true;
+                        setStatus('This device is already subscribed to ECWA Glory updates.', 'success');
+                    }
+                } catch (error) {
+                    console.warn('Could not inspect push subscription:', error);
+                }
+            }
+        }
+
+        updateNotificationState();
+
+        button.addEventListener('click', async () => {
+            button.disabled = true;
+            const originalText = 'Enable notifications';
+            button.textContent = 'Setting up…';
+
+            try {
+                if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+                    throw new Error('Push notifications are not supported by this browser.');
+                }
+
+                const publicKey = document.body.dataset.vapidPublicKey;
+                if (!publicKey) throw new Error('Notifications are not configured on the server yet.');
+
+                const permission = await Notification.requestPermission();
+                if (permission !== 'granted') throw new Error('Permission was not granted. You can enable it in browser settings.');
+
+                const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+                await navigator.serviceWorker.ready;
+
+                let subscription = await registration.pushManager.getSubscription();
+                if (!subscription) {
+                    subscription = await registration.pushManager.subscribe({
+                        userVisibleOnly: true,
+                        applicationServerKey: urlBase64ToUint8Array(publicKey)
+                    });
+                }
+
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content
+                    || (await fetch('/csrf-token', { credentials: 'same-origin' }).then(r => r.json()).then(d => d.token));
+
+                const response = await fetch('{{ url_for("subscribe_push") }}', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': csrfToken || ''
+                    },
+                    body: JSON.stringify({ ...subscription.toJSON(), audience: 'visitor' })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || `Subscription could not be saved (${response.status}).`);
+                }
+
+                button.textContent = '✓ Notifications enabled';
+                setStatus('You are subscribed! You will receive updates from ECWA Glory Concert on this device.', 'success');
+            } catch (error) {
+                console.error('Visitor push setup failed:', error);
+                setStatus(error.message || 'Could not save your subscription. Please try again.', 'error');
+                button.textContent = originalText;
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

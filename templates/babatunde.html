@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rev. Moses Babatunde - ECWA Glory Concert</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='polish.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='mature.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/ECWA LOGO-modified.png') }}">
+</head>
+<body class="clean-page">
+    <nav class="site-nav">
+        <div class="site-nav-inner">
+            <a class="site-brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/ECWA LOGO-modified.png') }}" alt="ECWA logo"><span>GLORY<small>CONCERT</small></span></a>
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+            <ul class="site-menu">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('events') }}">Programme</a></li>
+                <li><a href="{{ url_for('about') }}">Our story</a></li>
+                <li><a href="{{ url_for('gallery_page') }}">Gallery</a></li>
+                <li><a href="{{ url_for('support') }}">Support</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="minister-profile-page">
+        <div class="minister-profile-image">
+            <img src="{{ url_for('static', filename='images/ayando.png') }}" alt="Rev. Moses Babatunde">
+        </div>
+        <div class="minister-profile-copy">
+            <p class="minister-profile-role">DCC Chairman</p>
+            <h1>Rev. Moses Babatunde</h1>
+            <div class="minister-profile-bio">
+                <p>Rev. Moses Ayando Babatunde serves as the DCC Chairman for ECWA Lagos West, providing visionary leadership and spiritual guidance to the district. His leadership has been pivotal in organizing and sustaining impactful events like the ECWA Glory Concert.</p>
+                <p>With a deep commitment to community building and spiritual growth, Rev. Ayando has overseen numerous initiatives that strengthen the church's presence and influence in the region. His pastoral care and administrative acumen have earned him respect among peers and congregants alike.</p>
+                <p>As the DCC Chairman, Rev. Ayando plays a key role in ensuring that the Glory Concert remains a beacon of worship and unity. His dedication to God's work continues to inspire many in their faith journey.</p>
+            </div>
+            <a href="{{ url_for('index') }}" class="button button-gold">Back to Home</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">
+            <a class="site-brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/ECWA LOGO-modified.png') }}" alt="ECWA logo"><span>GLORY<small>CONCERT</small></span></a>
+            <p>One Voice. All Generations. One Glory — A shared table of worship, praise and thanksgiving.</p>
+        </div>
+        <div>
+            <p class="footer-label">Explore</p>
+            <a href="{{ url_for('events') }}">Programme</a>
+            <a href="{{ url_for('about') }}">Our story</a>
+            <a href="{{ url_for('gallery_page') }}">Gallery</a>
+        </div>
+        <div>
+            <p class="footer-label">Take part</p>
+            <a href="{{ url_for('support') }}">Support GLORY</a>
+            <a href="{{ url_for('notifications') }}">Get updates</a>
+            <a href="{{ url_for('contact') }}">Contact the team</a>
+        </div>
+        <div>
+            <p class="footer-label">Connect</p>
+            <a href="mailto:info@ecwalagoswestdcc.com">info@ecwalagoswestdcc.com</a>
+            <div class="footer-social">
+                <a href="https://web.facebook.com/ecwalwdcc" target="_blank" rel="noreferrer">Facebook</a>
+                <a href="https://www.instagram.com/ecwalagoswestdcc" target="_blank" rel="noreferrer">Instagram</a>
+                <a href="https://www.youtube.com/@gloryconcert" target="_blank" rel="noreferrer">YouTube</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>&copy; 2026 ECWA Lagos West DCC</span><span>Created for God's glory.</span></div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
