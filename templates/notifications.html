@@ -174,9 +174,9 @@
                     const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
                     const existing = await registration.pushManager.getSubscription();
                     if (existing) {
-                        button.textContent = '✓ Notifications enabled';
-                        button.disabled = true;
-                        setStatus('This device is already subscribed to ECWA Glory updates.', 'success');
+                        button.textContent = 'Send test notification';
+                        button.disabled = false;
+                        setStatus('This device is subscribed. Use the button to confirm notifications can appear on this device.', 'success');
                     }
                 } catch (error) {
                     console.warn('Could not inspect push subscription:', error);
@@ -188,7 +188,7 @@
 
         button.addEventListener('click', async () => {
             button.disabled = true;
-            const originalText = 'Enable notifications';
+            const originalText = button.textContent;
             button.textContent = 'Setting up…';
 
             try {
@@ -230,8 +230,19 @@
                     throw new Error(result.message || `Subscription could not be saved (${response.status}).`);
                 }
 
-                button.textContent = '✓ Notifications enabled';
-                setStatus('You are subscribed! You will receive updates from ECWA Glory Concert on this device.', 'success');
+                // Confirm the permission and service-worker setup immediately on
+                // this device. Actual concert updates are still sent later by an
+                // administrator through the broadcast tool.
+                await registration.showNotification('ECWA Glory notifications enabled', {
+                    body: 'You will receive concert updates on this device.',
+                    icon: '/static/images/ECWA LOGO-modified.png',
+                    badge: '/static/images/ECWA LOGO-modified.png',
+                    tag: 'glory-subscription-confirmation',
+                    data: { url: '{{ url_for("index") }}' }
+                });
+
+                button.textContent = 'Send test notification';
+                setStatus('You are subscribed. A confirmation notification has been sent to this device.', 'success');
             } catch (error) {
                 console.error('Visitor push setup failed:', error);
                 setStatus(error.message || 'Could not save your subscription. Please try again.', 'error');

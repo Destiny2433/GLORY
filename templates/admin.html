@@ -142,15 +142,6 @@
                     <h3 class="text-slate-400 font-medium mb-1">Ministers</h3>
                     <p class="text-4xl font-display font-bold text-white">{{ ministers|length }}</p>
                 </div>
-              <div class="flash-message glass-panel p-4 rounded-xl text-brand-400 flex items-center gap-3 shadow-lg shadow-brand-500/5" role="status">
-    <i class="fas fa-check-circle"></i>
-    <span class="flex-1">{{ message }}</span>
-    <button type="button"
-            class="flash-message-dismiss p-2 text-slate-400 hover:text-white"
-            aria-label="Close message">
-        <i class="fas fa-times"></i>
-    </button>
-</div>
                 <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
                     <div class="absolute -right-6 -top-6 text-slate-700/30 group-hover:text-brand-500/10 transition-colors"><i class="fas fa-newspaper text-8xl"></i></div>
                     <h3 class="text-slate-400 font-medium mb-1">Published Events</h3>
@@ -539,11 +530,18 @@
             const labels = 'D Dashboard   E Events   G Gallery   M Ministers   N Notifications/Submissions   Ctrl/Cmd+K Help   Esc Close';
             const help = document.createElement('div');
             help.id = 'shortcut-help';
-            help.hidden = true;
-            help.className = 'fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4';
+            // Keep display state explicit. Combining Tailwind's `hidden` and `flex`
+            // utilities makes the result depend on generated CSS order, which could
+            // leave this overlay visible after pressing its close control.
+            help.className = 'fixed inset-0 z-[100] items-center justify-center bg-slate-950/80 p-4';
+            help.style.display = 'none';
             help.innerHTML = '<div role="dialog" aria-modal="true" class="glass-panel max-w-lg w-full rounded-2xl p-6 shadow-2xl"><div class="flex justify-between items-center gap-4"><h2 class="text-xl font-bold text-white">Keyboard shortcuts</h2><button type="button" data-close-shortcuts class="text-slate-400 hover:text-white text-2xl" aria-label="Close">&times;</button></div><p class="mt-4 text-slate-300 leading-8">' + labels + '</p></div>';
             document.body.appendChild(help);
-            const close = () => { help.hidden = true; };
+            const open = () => {
+                help.style.display = 'flex';
+                help.querySelector('[data-close-shortcuts]').focus();
+            };
+            const close = () => { help.style.display = 'none'; };
             help.addEventListener('click', event => { if (event.target === help || event.target.closest('[data-close-shortcuts]')) close(); });
             document.addEventListener('keydown', event => {
                 const target = event.target;
@@ -551,7 +549,9 @@
                 if (event.key === 'Escape') { close(); if (typeof closeEdit === 'function') closeEdit(); return; }
                 if (typing) return;
                 if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-                    event.preventDefault(); help.hidden = !help.hidden; return;
+                    event.preventDefault();
+                    if (help.style.display === 'none') open(); else close();
+                    return;
                 }
                 const section = sections[event.key.toLowerCase()];
                 if (section && typeof showSection === 'function') showSection(section, event);

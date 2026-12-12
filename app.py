@@ -1106,21 +1106,23 @@ def send_push_notification(
     title,
     body,
     url,
-    audience="visitor"
+    audience="visitor",
+    return_report=False
 ):
-    """Send a Web Push message and return the number successfully delivered."""
+    """Send a Web Push message and return delivered count or a delivery report."""
+    report = {"sent": 0, "failed": 0, "expired": 0, "total": 0}
     private_key = os.environ.get("VAPID_PRIVATE_KEY", "").strip()
     subject = os.environ.get("VAPID_SUBJECT", "").strip()
 
     if not webpush:
         logger.error("Push delivery unavailable: pywebpush is not installed.")
-        return 0
+        return report if return_report else 0
 
     if not private_key or not subject:
         logger.error(
             "Push delivery unavailable: VAPID_PRIVATE_KEY or VAPID_SUBJECT is missing."
         )
-        return 0
+        return report if return_report else 0
 
     db = get_db()
     subscriptions = db.execute(
@@ -1135,17 +1137,15 @@ def send_push_notification(
 
     if not subscriptions:
         logger.info("No active %s push subscriptions are registered.", audience)
-        return 0
+        return report if return_report else 0
+
+    report["total"] = len(subscriptions)
 
     payload = json.dumps({
         "title": title,
         "body": body,
         "url": url
     })
-    sent = 0
-    expired = 0
-    failed = 0
-
     for subscription in subscriptions:
         try:
             webpush(
@@ -1160,7 +1160,7 @@ def send_push_notification(
                 vapid_private_key=private_key,
                 vapid_claims={"sub": subject}
             )
-            sent += 1
+            report["sent"] += 1
 
         except WebPushException as error:
             response = getattr(error, "response", None)
@@ -1175,16 +1175,16 @@ def send_push_notification(
                     """,
                     (subscription["id"],)
                 )
-                expired += 1
+                report["expired"] += 1
             else:
-                failed += 1
+                report["failed"] += 1
                 logger.warning(
                     "Web Push delivery failed for subscription %s (HTTP %s): %s",
                     subscription["id"], status_code, error
                 )
 
         except Exception:
-            failed += 1
+            report["failed"] += 1
             logger.exception(
                 "Unexpected Web Push delivery error for subscription %s.",
                 subscription["id"]
@@ -1193,9 +1193,9 @@ def send_push_notification(
     db.commit()
     logger.info(
         "Push delivery for audience=%s: sent=%s failed=%s expired=%s total=%s",
-        audience, sent, failed, expired, len(subscriptions)
+        audience, report["sent"], report["failed"], report["expired"], report["total"]
     )
-    return sent
+    return report if return_report else report["sent"]
 
 
 # ============================================================
@@ -3010,18 +3010,27 @@ def admin():
                     )
                 else:
                     target_endpoint = "admin" if audience == "admin" else "index"
-                    sent = send_push_notification(
+                    delivery = send_push_notification(
                         title,
                         message,
                         url_for(target_endpoint, _external=True),
-                        audience=audience
+                        audience=audience,
+                        return_report=True
                     )
 
-                    if sent:
-                        flash(f"Notification delivered to {sent} {audience} subscription(s).")
+                    if delivery["sent"]:
+                        flash(f"Notification delivered to {delivery['sent']} {audience} subscription(s).")
+                    elif not delivery["total"]:
+                        flash(
+                            f"No active {audience} subscriptions were found. Open Notifications on the receiving device and enable alerts first."
+                        )
+                    elif delivery["failed"]:
+                        flash(
+                            f"Notification could not be delivered to {delivery['failed']} device(s). Check that the VAPID public and private keys in Render are a matching pair, then check the Render logs."
+                        )
                     else:
                         flash(
-                            f"No notifications were delivered to {audience} devices. Check active subscriptions and the application logs."
+                            f"All {delivery['expired']} saved {audience} subscription(s) have expired. Ask the device owner to enable notifications again."
                         )
 
 
