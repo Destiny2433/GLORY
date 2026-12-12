@@ -2334,6 +2334,19 @@ def thank_you():
 # MINISTER PAGES
 # ============================================================
 
+@app.route("/ministers")
+def ministers_lineup():
+    ministers = get_db().execute(
+        """
+        SELECT *
+        FROM ministers
+        ORDER BY id ASC
+        """
+    ).fetchall()
+
+    return render_template("ministers.html", ministers=ministers)
+
+
 @app.route("/frank.html")
 def frank():
 

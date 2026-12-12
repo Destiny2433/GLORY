@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Meet the ministers and worship leaders serving at ECWA Glory Concert.">
+    <title>Ministers Line-up | ECWA Glory Concert</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='polish.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='mature.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .lineup-shell { min-height: 70vh; padding: clamp(56px, 8vw, 100px) 20px; background: #f4f0e8; }
+        .lineup-wrap { width: min(1120px, 100%); margin: 0 auto; }
+        .lineup-heading { max-width: 700px; margin: 0 auto 44px; text-align: center; }
+        .lineup-heading h1 { margin: 10px 0 14px; color: #142f45; font: 400 clamp(3rem, 8vw, 5.5rem)/.95 'Bebas Neue', sans-serif; }
+        .lineup-heading p:last-child { color: #52616a; line-height: 1.75; }
+        .lineup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 24px; }
+        .lineup-card { overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 14px 36px rgba(20, 47, 69, .1); }
+        .lineup-photo { display: grid; aspect-ratio: 4 / 3; place-items: center; overflow: hidden; background: #dce5e8; color: #142f45; }
+        .lineup-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .lineup-photo span { font-size: 3rem; }
+        .lineup-copy { padding: 22px; }
+        .lineup-role { margin: 0 0 8px; color: #9a6d13; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        .lineup-copy h2 { margin: 0 0 12px; color: #142f45; font: 400 1.8rem/1.05 'Bebas Neue', sans-serif; }
+        .lineup-bio { margin: 0 0 18px; color: #52616a; line-height: 1.65; }
+        .lineup-empty { padding: 36px; border: 1px solid rgba(20,47,69,.15); border-radius: 12px; color: #52616a; text-align: center; }
+        .lineup-actions { margin-top: 40px; text-align: center; }
+    </style>
+</head>
+<body class="clean-page">
+    <nav class="site-nav">
+        <div class="site-nav-inner">
+            <a class="site-brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/ECWA LOGO-modified.png') }}" alt="ECWA logo"><span>GLORY<small>CONCERT</small></span></a>
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+            <ul class="site-menu">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('events') }}">Programme</a></li>
+                <li><a class="active" href="{{ url_for('ministers_lineup') }}">Ministers</a></li>
+                <li><a href="{{ url_for('about') }}">Our story</a></li>
+                <li><a href="{{ url_for('gallery_page') }}">Gallery</a></li>
+                <li><a href="{{ url_for('support') }}">Support</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="lineup-shell">
+        <div class="lineup-wrap">
+            <header class="lineup-heading">
+                <p class="eyebrow">Voices of Glory</p>
+                <h1>Ministers line-up</h1>
+                <p>Meet the ministers and worship leaders bringing their gifts to ECWA Glory Concert. This line-up is managed from the SQLite-backed admin dashboard.</p>
+            </header>
+
+            <section class="lineup-grid" aria-label="Ministers and worship leaders">
+                {% for minister in ministers %}
+                <article class="lineup-card">
+                    <div class="lineup-photo">
+                        {% if minister.image %}
+                            {% set image_url = minister.image if minister.image.startswith('http') else url_for('static', filename='images/' ~ minister.image) %}
+                            <img src="{{ image_url }}" alt="{{ minister.name }}" loading="lazy">
+                        {% else %}
+                            <span aria-hidden="true">♪</span>
+                        {% endif %}
+                    </div>
+                    <div class="lineup-copy">
+                        <p class="lineup-role">{{ minister.role or 'Minister' }}</p>
+                        <h2>{{ minister.name }}</h2>
+                        {% if minister.bio %}<p class="lineup-bio">{{ minister.bio|truncate(180) }}</p>{% endif %}
+                        <a class="text-link" href="{{ url_for('minister_profile', minister_id=minister.id) }}">View profile <span>&rarr;</span></a>
+                    </div>
+                </article>
+                {% else %}
+                <p class="lineup-empty">The ministers line-up will be announced soon.</p>
+                {% endfor %}
+            </section>
+
+            <div class="lineup-actions"><a class="button button-gold" href="{{ url_for('events') }}">View the programme</a></div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -27,7 +27,7 @@ class GloryAppTests(unittest.TestCase):
             return session['_csrf_token']
 
     def test_public_pages_render(self):
-        for path in ['/', '/about', '/events', '/gallery_page', '/support', '/volunteer', '/contact', '/notifications']:
+        for path in ['/', '/about', '/events', '/ministers', '/gallery_page', '/support', '/volunteer', '/contact', '/notifications']:
             with self.subTest(path=path):
                 self.assertLess(self.client.get(path).status_code, 500)
 
@@ -83,6 +83,20 @@ class GloryAppTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"registration.showNotification('ECWA Glory notifications enabled'", response.data)
         self.assertIn(b"button.textContent = 'Send test notification'", response.data)
+
+    def test_ministers_lineup_reads_from_sqlite(self):
+        connection = sqlite3.connect(self.database)
+        connection.execute(
+            'INSERT INTO ministers (name, role, image, bio) VALUES (?, ?, ?, ?)',
+            ('Test Psalmist', 'Guest Minister', 'test-psalmist.jpg', 'A test biography.'),
+        )
+        connection.commit()
+        connection.close()
+
+        response = self.client.get('/ministers')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'Test Psalmist', response.data)
+        self.assertIn(b'Guest Minister', response.data)
 
     def test_one_browser_can_subscribe_to_both_audiences(self):
         token = self.csrf_token()
